@@ -1,6 +1,9 @@
 # Jangan upload dokumentasi Markdown
 *.md
 
+# Kontrak API tidak ditampilkan di repo publik
+/docs/api/
+
 # Environment / rahasia lokal
 .env
 .env.*
