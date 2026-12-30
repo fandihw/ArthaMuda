@@ -1,0 +1,14 @@
+# Jangan upload dokumentasi Markdown
+*.md
+
+# Environment / rahasia lokal
+.env
+.env.*
+*.env
+
+# File OS / editor
+.DS_Store
+Thumbs.db
+
+# Tool QA lokal
+/apps/mobile/tool/

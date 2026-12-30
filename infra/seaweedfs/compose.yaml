@@ -1,0 +1,35 @@
+name: arthamuda-storage
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.52@sha256:57877e32bb90073b37dc109b438ba66e84fd5ed9ced5f5c04f56444ef243ce59
+    working_dir: /data
+    command: ["server", "-dir=/data", "-ip=seaweedfs", "-ip.bind=0.0.0.0", "-s3", "-s3.config=/run/secrets/s3.json"]
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - data:/data
+      - type: bind
+        source: ${LOCALAPPDATA}/ArthaMuda/seaweedfs/s3.json
+        target: /run/secrets/s3.json
+        read_only: true
+        bind:
+          create_host_path: false
+  marker-gateway:
+    image: node:26-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["node", "/srv/gateway.mjs"]
+    ports:
+      - "127.0.0.1:8334:8334"
+    volumes:
+      - ./gateway.mjs:/srv/gateway.mjs:ro
+      - type: bind
+        source: ${LOCALAPPDATA}/ArthaMuda/seaweedfs/gateway-private.json
+        target: /run/secrets/gateway.json
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  data:
